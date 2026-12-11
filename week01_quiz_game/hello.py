@@ -1,3 +1,5 @@
 print("Hello, world!")
 print("My name is Jozef.")
 print("I am learning Python.")
+print("I can play ice hockey and many other sports")
+print("I love coding and doing stuff on my Mac")
