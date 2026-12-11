@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python path roadmap</title><meta name="claude:search" content="Roadmap for an eight week Python and software fundamentals course with one project per week, daily GitHub commits and lesson pages that reveal code one line at a time. Lesson page with code that appears one line at a time, exercises, a bug hunt and a daily Git commit step."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{
+  /* layout: one reading column; code panels are the wide, dark focus of every day */
+  --bg:#0d1117;--surface:#151b23;--surface2:#1c2431;--line:#2a3441;--text:#e8ecf1;--muted:#97a3b4;
+  --accent:#f0b429;--accent-ink:#1a1405;--blue:#79b8ff;--green:#6fd49a;--red:#ff8f85;--violet:#c9a9ff;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font-body)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 13px var(--font-mono);color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:8px 0 12px;text-wrap:balance}
+.lead{max-width:62ch;color:var(--muted);margin:0 0 6px}
+.meta{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:15px}
+.meta b{color:var(--text);font-weight:600}
+nav.days{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.96);border-bottom:1px solid var(--line)}
+nav.days .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav.days a{color:var(--text);text-decoration:none;font:600 14px var(--font-body);padding:6px 11px;border-radius:7px;border:1px solid var(--line)}
+nav.days a:hover,nav.days a:focus-visible{border-color:var(--accent);outline:none}
+nav.days .prog{margin-left:auto;font:13px var(--font-mono);color:var(--muted)}
+section.day{padding:34px 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2{margin:0 0 6px;font-size:26px;line-height:1.2;text-wrap:balance}
+h2 span{display:block;font-size:17px;font-weight:400;color:var(--muted);margin-top:2px}
+.mins{font:13px var(--font-mono);color:var(--muted)}
+h3{font-size:18px;margin:26px 0 6px}
+p,li,dd{max-width:68ch}
+code{font:0.9em var(--font-mono);background:var(--surface2);padding:1px 6px;border-radius:5px}
+.code{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:16px 0 6px;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--surface2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.file{font:600 13px var(--font-mono);color:var(--blue);margin-right:auto;word-break:break-all}
+.cnt{font:12px var(--font-mono);color:var(--muted);min-width:54px;text-align:right}
+button{font:600 14px var(--font-body);padding:7px 15px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,.src:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.start{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.start:disabled{background:transparent;color:var(--green);border-color:var(--line);cursor:default}
+.src{overflow-x:auto;padding:12px 0;font:14px/1.7 var(--font-mono)}
+.l{display:flex;padding:0 14px;visibility:hidden;white-space:pre;min-width:max-content}
+.l.on{visibility:visible}
+.l.cur{background:rgba(240,180,41,.10);box-shadow:inset 3px 0 var(--accent)}
+.n{color:#5b6779;width:34px;flex:none;text-align:right;padding-right:16px;user-select:none}
+.c{color:#7d8b9e;font-style:italic}.s{color:#a5d6a7}.n2{color:#f2a65a}.k{color:#ff9d7a}.f{color:var(--blue)}.b{color:var(--violet)}.d{color:#ffd479}.sf{color:#8fd3ff}
+.out{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:#0a0e13;margin:-6px 0 14px;padding:10px 14px}
+.olabel{font:600 12px var(--font-mono);color:var(--green);margin-bottom:4px}
+pre{margin:0;font:14px/1.6 var(--font-mono);white-space:pre-wrap;word-break:break-word}
+.cnote{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.tasks{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:6px 18px 10px;margin:22px 0}
+.tasks ol{margin:6px 0;padding-left:22px}.tasks li{margin:5px 0}
+.note{border-left:3px solid var(--blue);background:var(--surface);padding:10px 16px;border-radius:0 8px 8px 0;margin:18px 0;max-width:72ch}
+.bug{border:1px dashed #5a3a3a;border-radius:10px;padding:2px 18px 12px;margin:26px 0;background:rgba(255,143,133,.04)}
+.bug h3{color:var(--red)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;padding:4px 0}
+details pre{background:#0a0e13;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:6px}
+dl.defs{display:grid;gap:6px;margin:14px 0}dl.defs div{display:flex;gap:14px;align-items:baseline}
+dl.defs dt{font:600 14px var(--font-mono);color:var(--blue);min-width:92px}dl.defs dd{margin:0}
+.done{display:flex;gap:10px;align-items:center;margin:24px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600}
+.done input{width:20px;height:20px;accent-color:var(--accent)}
+.tablewrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font:600 13px var(--font-mono)}
+footer{padding:30px 0 60px;color:var(--muted);font-size:15px}
+@media (max-width:560px){body{font-size:16px}.dayhead{display:block}}
+</style></head><body data-page="roadmap"><header class="top"><div class="wrap"><div class="eyebrow">PYTHON PATH · DEC 14 2026 – FEB 8 2027</div><h1>Python path roadmap</h1><p class="lead">Eight weeks, one project per week, one commit per day. Python and the basics of Git, SQL, Linux, the web and APIs, learned together by building things.</p></div></header><main class="wrap"><section class='day'><h3>The eight weeks</h3><div class="tablewrap"><table><thead><tr><th>Week</th><th>Project</th><th>Python</th><th>Fundamentals</th></tr></thead><tbody><tr><td>1</td><td>Quiz game</td><td>variables, input, if, loops, functions</td><td>terminal, Git, GitHub</td></tr><tr><td>2</td><td>To-do tracker</td><td>lists, dicts, files, JSON, errors</td><td>git status, diff, log</td></tr><tr><td>3</td><td>Inventory manager</td><td>modules, classes, pytest</td><td>venv, pip, Git branches</td></tr><tr><td>4</td><td>Weather command</td><td>requests, JSON, environment variables</td><td>HTTP, URLs, curl</td></tr><tr><td>5</td><td>To-do app with a database</td><td>sqlite3</td><td>SQL, joins, group by</td></tr><tr><td>6</td><td>Notes web app</td><td>Flask, templates, forms</td><td>HTTP methods, localhost, ports</td></tr><tr><td>7</td><td>Tool that talks to Claude</td><td>subprocess, argparse, pathlib</td><td>processes, pipes</td></tr><tr><td>8</td><td>Capstone</td><td>clean code, tests, type hints</td><td>specs, Docker preview</td></tr></tbody></table></div><h3>How a lesson page works</h3><ul><li>Every code block starts empty. Press <strong>Start</strong> and the first line appears, then a new line every 5 seconds. Press <strong>Pause</strong> to catch up and <strong>Reset</strong> to start over.</li><li>Type every line yourself in VS Code. Do not copy. Typing is how your hands and your brain learn the shapes.</li><li>When the last line appears, the expected output shows. Run the file in the terminal and compare.</li><li>The page does not run code. You run everything on your Mac.</li><li><strong>Try it yourself</strong> boxes have no code on purpose. If you are stuck for 15 minutes, ask for a hint, not for the answer.</li><li><strong>Bug hunt</strong> shows code that an AI could have written. Read it, predict what happens, then check. This trains the skill that keeps you hireable.</li></ul><h3>The weekly rhythm</h3><ul><li>Monday to Thursday: one lesson, about an hour.</li><li>Friday: the weekly project.</li><li>Weekend: optional stretch goals. Never a reason to feel behind.</li><li>If you miss a day, do not shift the plan. Skip the stretch goals and keep the daily commit.</li></ul><h3>Your folder and GitHub</h3><p>Everything lives in <code>~/Python_Jozef</code>, one folder per week with its own <code>lesson.html</code>. It is one Git repository, published on GitHub as <code>python-path</code>. Every day ends with the same four lines: <code>git status</code>, <code>git add .</code>, <code>git commit -m "..."</code>, <code>git push</code>. Open a new terminal each day with <code>cd ~/Python_Jozef</code>.</p><aside class="note">Your repository is public. Never put passwords, API keys, your address or your phone number in a file. The <code>.gitignore</code> already keeps <code>.env</code>, <code>.venv</code> and database files out of Git.</aside><h3>Rules</h3><ul><li>Don't quit.</li><li>Don't doomscroll. Use the time to learn a skill, build something with AI, or listen to music.</li><li>School counts: math and English are part of this plan, and HTL Rennweg looks at your grades.</li><li>Understand before you ship. If you cannot explain a line, you do not own it yet.</li></ul><h3>Honest expectations</h3><p>At about one hour a day this is roughly 45 to 55 hours. That is enough for a solid foundation and eight real projects, not for mastery. Mastery takes years of building. What you get in eight weeks is the habit and the base to start building at a faster pace.</p></section></main><script>
+(function () {
+  var STEP_MS = 5000;
+  function setup(box) {
+    var lines = [].slice.call(box.querySelectorAll('.l'));
+    var total = +box.dataset.total;
+    var startBtn = box.querySelector('.start');
+    var resetBtn = box.querySelector('.reset');
+    var counter = box.querySelector('.cnt');
+    var out = document.querySelector('.out[data-for="' + box.id + '"]');
+    var shown = 0;
+    var timer = null;
+    function label() {
+      startBtn.disabled = shown >= total;
+      startBtn.textContent = shown >= total ? 'Done' : timer ? 'Pause' : shown ? 'Resume' : 'Start';
+    }
+    function render() {
+      lines.forEach(function (line) {
+        var s = +line.dataset.s;
+        line.classList.toggle('on', s <= shown);
+        line.classList.toggle('cur', shown > 0 && s === shown);
+      });
+      counter.textContent = shown + ' / ' + total;
+      if (out) out.hidden = shown < total;
+      label();
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } label(); }
+    function tick() { shown += 1; render(); if (shown >= total) stop(); }
+    startBtn.addEventListener('click', function () {
+      if (timer) { stop(); return; }
+      if (shown === 0) tick();
+      if (shown < total) { timer = setInterval(tick, STEP_MS); label(); }
+    });
+    resetBtn.addEventListener('click', function () { stop(); shown = 0; render(); });
+    render();
+  }
+  [].slice.call(document.querySelectorAll('.code[data-total]')).forEach(setup);
+
+  var key = 'pypath:' + document.body.dataset.page;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { saved = {}; }
+  var boxes = [].slice.call(document.querySelectorAll('.done input'));
+  var prog = document.querySelector('.prog');
+  function update() { if (prog) prog.textContent = boxes.filter(function (b) { return b.checked; }).length + ' of ' + boxes.length + ' days done'; }
+  boxes.forEach(function (box) {
+    box.checked = !!saved[box.id];
+    box.addEventListener('change', function () {
+      saved[box.id] = box.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) { /* storage unavailable */ }
+      update();
+    });
+  });
+  update();
+})();
+</script></body></html>
